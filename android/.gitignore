@@ -1,8 +1,7 @@
-gradle-wrapper.jar
+# gradle-wrapper.jar 必须提交：Flutter 项目 clone 后需要它启动 Gradle
+!gradle/wrapper/gradle-wrapper.jar
 /.gradle
 /captures/
-/gradlew
-/gradlew.bat
 /local.properties
 GeneratedPluginRegistrant.java
 
