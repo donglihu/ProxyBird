@@ -56,8 +56,9 @@ void main() {
 
       expect(pem, contains('BEGIN CERTIFICATE'));
       final parsed = X509Utils.x509CertificateFromPem(pem);
-      expect(parsed.subject['CN'], 'ProxyBird CA (test)');
-      expect(parsed.issuer['CN'], 'ProxyBird CA (test)');
+      // 解析后的 DN 以 OID 为键：2.5.4.3 = CN
+      expect(parsed.subject['2.5.4.3'], 'ProxyBird CA (test)');
+      expect(parsed.issuer['2.5.4.3'], 'ProxyBird CA (test)');
       expect(parsed.signatureAlgorithm, anyOf('sha256WithRSAEncryption', '1.2.840.113549.1.1.11'));
     });
 

@@ -62,7 +62,8 @@ void main() {
       final pem = issueLeaf(placeholderCA(caMap), leafPub, caPri, cn);
       final parsed = X509Utils.x509CertificateFromPem(pem);
 
-      expect(parsed.subject['CN'], cn);
+      // 解析后的 DN 以 OID 为键：2.5.4.3 = CN
+      expect(parsed.subject['2.5.4.3'], cn);
       expect(parsed.subjectAlternativNames, contains(cn));
     });
 
