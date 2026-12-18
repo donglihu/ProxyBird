@@ -44,7 +44,7 @@ jobs:
         continue-on-error: true
 
       - name: Unit tests
-        run: flutter test --reporter expanded
+        run: flutter test --reporter expanded --exclude-tags local-only
 
   build-release:
     name: Build Release APK

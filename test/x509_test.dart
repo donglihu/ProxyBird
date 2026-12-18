@@ -46,7 +46,7 @@ void main() {
         pri,
         365,
         sans: [map['CN']!],
-        serialNumber: '1743920512abcdef',
+        serialNumber: '17439',
         issuer: map,
         subject: map,
         keyUsage: x509.ExtensionKeyUsage(x509.ExtensionKeyUsage.keyCertSign),

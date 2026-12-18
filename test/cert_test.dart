@@ -42,7 +42,7 @@ String issueLeaf(X509CertificateData caRoot, RSAPublicKey pub, RSAPrivateKey caP
     extKeyUsage: [ExtendedKeyUsage.SERVER_AUTH],
     basicConstraints: BasicConstraints(isCA: true),
     sans: [cn],
-    serialNumber: '1743920512fedcba',
+    serialNumber: '17440',
     subject: s,
   );
 }

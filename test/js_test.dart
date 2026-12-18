@@ -1,3 +1,7 @@
+@Tags(['local-only'])
+// 依赖 127.0.0.1:7890 代理、外网或原生 .so，仅本地跑
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_js/flutter_js.dart';
 import 'package:proxypin/network/components/js/file.dart';
