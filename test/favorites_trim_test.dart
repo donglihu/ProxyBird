@@ -46,8 +46,11 @@ void main() {
     final response = HttpResponse(HttpStatus.ok);
     final favorite = Favorite(request, response: response);
 
-    for (int i = 0; i < 120; i++) {
-      final frame = _frame(i, fromClient: i.isEven, payloadBytes: 3 * 1024);
+    // 阈值是 1MB，必须造出超过阈值的数据才能触发裁剪
+    const frameCount = 120;
+    const payloadBytes = 16 * 1024; // 120 * 16KB = 1.875MB > 1MB
+    for (int i = 0; i < frameCount; i++) {
+      final frame = _frame(i, fromClient: i.isEven, payloadBytes: payloadBytes);
       if (i.isEven) {
         request.messages.add(frame);
       } else {
@@ -64,7 +67,7 @@ void main() {
 
     // newest timestamp should still exist after trimming
     final all = [...request.messages, ...response.messages]..sort((a, b) => a.time.compareTo(b.time));
-    expect(all.last.time.millisecondsSinceEpoch, 1710000000000 + 119);
+    expect(all.last.time.millisecondsSinceEpoch, 1710000000000 + frameCount - 1);
   });
 }
 

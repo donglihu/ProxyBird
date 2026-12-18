@@ -18,7 +18,7 @@ const subject = {
 X509CertificateData placeholderCA(Map<String, String> s) => X509CertificateData(
       version: 3,
       serialNumber: BigInt.one,
-      signatureAlgorithm: 'sha256WithRSAEncryption',
+      signatureAlgorithm: '1.2.840.113549.1.1.11',
       issuer: s,
       validity: X509CertificateValidity(
         notBefore: DateTime.now(),

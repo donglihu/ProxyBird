@@ -67,6 +67,11 @@ void main() {
       controller.moveNext();
       await tester.pump();
       await tester.pumpAndSettle();
+      // 虚拟列表的滚动定位是异步的，多等几帧让目标行真正构建出来
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await tester.pumpAndSettle();
 
       expect(controller.currentMatchIndex.value, 1);
       expect(find.text('line 260 target'), findsOneWidget);

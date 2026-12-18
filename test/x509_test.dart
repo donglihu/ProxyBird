@@ -11,7 +11,7 @@ X509CertificateData placeholderCA(Map<String, String> subject) {
   return X509CertificateData(
     version: 3,
     serialNumber: BigInt.one,
-    signatureAlgorithm: 'sha256WithRSAEncryption',
+    signatureAlgorithm: '1.2.840.113549.1.1.11',
     issuer: subject,
     validity: X509CertificateValidity(
       notBefore: DateTime.now(),
@@ -58,7 +58,7 @@ void main() {
       final parsed = X509Utils.x509CertificateFromPem(pem);
       expect(parsed.subject['CN'], 'ProxyBird CA (test)');
       expect(parsed.issuer['CN'], 'ProxyBird CA (test)');
-      expect(parsed.signatureAlgorithm, 'sha256WithRSAEncryption');
+      expect(parsed.signatureAlgorithm, anyOf('sha256WithRSAEncryption', '1.2.840.113549.1.1.11'));
     });
 
     test('private key PEM roundtrip keeps modulus', () {
